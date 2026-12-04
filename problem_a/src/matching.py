@@ -25,6 +25,8 @@ def match_records(a: pd.DataFrame, b: pd.DataFrame, *, top_k: int = 30, threshol
                 continue
             ranked = []
             for candidate_id in candidate_ids:
+                if candidate_id < 0:
+                    continue
                 br = b_candidates.iloc[int(candidate_id)]
                 score, evidence_count, evidence = score_pair(ar, br)
                 name_score = evidence.get("name", 0.0)
