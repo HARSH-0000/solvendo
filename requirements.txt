@@ -1,0 +1,5 @@
+# Install third-party dependencies used across the assignment.
+# Problem A dependencies are maintained in one place.
+-r problem_a/requirements.txt
+
+# Problem B uses only Python's standard library; no pip packages are required.
