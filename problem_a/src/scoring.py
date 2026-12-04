@@ -1,4 +1,4 @@
-"""Evidence-aware pair scoring for company records."""
+"""Evidence-aware pair scoring for company registry records."""
 from rapidfuzz import fuzz
 
 WEIGHTS = {
@@ -18,10 +18,6 @@ NORMALIZED_COLUMNS = {
     "registry_ref": "registry_ref_norm",
 }
 
-def _similarity(left: str, right: str):
-    if not left or not right:
-        return None
-    return max(fuzz.ratio(left, right), fuzz.WRatio(left, right), fuzz.token_sort_ratio(left, right)) / 100.0
 
 def score_pair(a, b):
     evidence = {}
@@ -34,7 +30,8 @@ def score_pair(a, b):
         if field in ("incorporated_year", "registry_ref"):
             similarity = 1.0 if left == right else 0.0
         else:
-            similarity = _similarity(left, right)
+            # One high-quality RapidFuzz scorer avoids three redundant C calls.
+            similarity = fuzz.WRatio(left, right) / 100.0
         evidence[field] = similarity
     available_weight = sum(WEIGHTS[field] for field in evidence)
     if not available_weight:
