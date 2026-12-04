@@ -10,29 +10,8 @@ This repository contains solutions for:
 2. Problem B -- The Verifier: Assess 30 factual claims and classify
    each as supported, contradicted, or unverifiable using
    primary-source evidence.
-Repository Structure
-solvendo/
-├── problem_a/
-│   ├── data/
-│   │   ├── register_a.csv
-│   │   ├── register_b.csv
-│   │   └── sample_key.csv
-│   ├── src/
-│   │   ├── normalization.py
-│   │   ├── candidate_generation.py
-│   │   ├── scoring.py
-│   │   ├── matching.py
-│   │   └── evaluation.py
-│   ├── main.py
-│   ├── evaluate.py
-│   └── check_format.py
-├── problem_b/
-│   ├── claims.json
-│   ├── answers.json
-│   ├── evidence_register.md
-│   └── check_format.py
-├── requirements.txt
-└── README.md
+
+
 Problem A: The Reconciler
 Objective
 Identify matching companies between two registries, each containing
