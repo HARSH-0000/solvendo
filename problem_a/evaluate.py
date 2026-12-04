@@ -12,6 +12,7 @@ def read_predictions(path: Path):
     predictions = {}
     duplicate_a = set()
     duplicate_b = set()
+    seen_b = set()
     all_rows = 0
 
     with path.open(newline="", encoding="utf-8-sig") as handle:
@@ -24,8 +25,9 @@ def read_predictions(path: Path):
             all_rows += 1
             if a_id in predictions:
                 duplicate_a.add(a_id)
-            if b_id in predictions.values():
+            if b_id in seen_b:
                 duplicate_b.add(b_id)
+            seen_b.add(b_id)
             predictions[a_id] = b_id
 
     return predictions, all_rows, duplicate_a, duplicate_b
