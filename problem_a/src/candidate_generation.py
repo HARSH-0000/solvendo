@@ -33,7 +33,7 @@ class NameCandidateGenerator:
             # similarities. Unlike kneighbors(), this never creates a dense
             # batch_size x registry_size distance array.
             similarities = (vectors @ self.matrix.T).tocsr()
-            indices = np.zeros((vectors.shape[0], width), dtype=np.int32)
+            indices = np.full((vectors.shape[0], width), -1, dtype=np.int32)
             scores = np.zeros((vectors.shape[0], width), dtype=np.float32)
 
             for row_number in range(similarities.shape[0]):
