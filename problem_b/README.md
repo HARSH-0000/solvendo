@@ -30,14 +30,3 @@ From the repository root:
 python problem_b/check_format.py problem_b/answers.json problem_b/claims.json
 ```
 
-The provided checker validates JSON shape and required fields only. It does not assess the accuracy of the verdicts or confidence calibration.
-
-## Important count distinctions
-
-- Rome Statute: 137 signatories, 125 States Parties.
-- Arms Trade Treaty: 130 signatories, 118 States Parties.
-- Treaty on the Prohibition of Nuclear Weapons: 96 signatories, 75 States Parties.
-- BBNJ Agreement: 145 signatories, 117 Parties (UN Treaty Collection status dated 4 December 2026).
-- WTO: 166 members; Comoros became the 165th and Timor-Leste the 166th.
-
-These distinctions account for several deliberately similar-looking claims.
